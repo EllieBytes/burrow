@@ -125,7 +125,7 @@ in
           specialArgs = builtSpecialArgs // meta.extraSpecialArgs;
         in
         {
-          nixosConfigurations."${name}" = meta.advanced.systemFn {
+          nixosConfigurations."${meta.name}" = meta.advanced.systemFn {
             inherit specialArgs;
             inherit (meta) system;
 
