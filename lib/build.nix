@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, self, ... }:
 
 let
   inherit (builtins)
@@ -193,7 +193,7 @@ in
         present :: Attrs -> Burrow -> Attrs -> Attrs
       ```
 
-      Creates a presentation of the current build. This is used for exports, and metadata
+      Creates a presentation of the current build. This is used for exports, docs, and metadata
     */
     present =
       outputs: burrow: args:
@@ -204,13 +204,15 @@ in
             builders
             ;
         };
+
+        docs = lib.genAttrs burrow.systems (self.document outputs burrow args);
       in
       {
         meta = {
           inherit (burrow) description;
         };
 
-        inherit discovered extension;
+        inherit discovered extension docs;
         inherit (burrow)
           builders
           nixpkgs

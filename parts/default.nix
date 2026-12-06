@@ -33,7 +33,5 @@ top@{
 
   flake.burrow = lib.mkForce (burrowLib.build.present config.flake config.burrow { inherit inputs; });
 
-  #flake.packages = lib.genAttrs (config.systems) (system: {
-  #  burrow.doc = burrowLib.document config.flake config.burrow { inherit inputs; } system;
-  #});
+  burrow.systems = lib.mkDefault config.systems;
 }

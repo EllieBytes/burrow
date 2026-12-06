@@ -27,6 +27,15 @@ in
 
           doc = burrow.pkgs."${system}".nixosOptionsDoc {
             inherit (eval) options;
+            transformOptions =
+              opt:
+              if opt.name == "lib" || lib.hasPrefix "lib." opt.name then
+                opt // { visible = false; }
+              else if opt.name == "_module" || lib.hasPrefix "_module." opt.name then
+                opt // { visible = false; }
+              else
+                opt;
+            warningsAreErrors = false;
           };
         in
         doc.optionsCommonMark;

@@ -15,6 +15,7 @@ in
 
     home-manager = mkOption {
       type = nullOr types.raw;
+      defaultText = "inputs.home-manager";
       default = inputs.home-manager or null;
       example = lib.literalExpression "inputs.home-manager";
       description = ''
@@ -42,6 +43,7 @@ in
 
     extraSpecialArgs = mkOption {
       type = lazyAttrsOf types.unspecified;
+      defaultText = "{ }";
       default = { };
       description = ''
         Extra arguments to pass to the home-manager configuration.
@@ -50,6 +52,7 @@ in
 
     modules = mkOption {
       type = listOf types.deferredModule;
+      defaultText = "[ ]";
       default = [ ];
       description = ''
         Modules to pass to the configuration.
@@ -61,6 +64,7 @@ in
 
     users = mkOption {
       type = attrsOf types.deferredModule;
+      defaultText = "{ }";
       default = { };
       description = ''
         An attribute set mapping names to home-manager modules.

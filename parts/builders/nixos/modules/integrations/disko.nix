@@ -23,16 +23,22 @@ in
 
     disko = mkOption {
       type = types.raw;
+      defaultText = "inputs.disko";
       default =
         inputs.disko or (throw ''
           burrow/nixos:
             Host `${config.name}` enables disko integration, but no input for disko was found.
             Please add `disko` to your inputs or specify an input at `disko.disko`
         '');
+
+      description = ''
+        input for disko, throws if none is found *and* disko integration is enabled.
+      '';
     };
 
     diskoModule = mkOption {
       type = types.deferredModule;
+      defaultText = "disko.nixosModules.default";
       default = config.disko.disko.nixosModules.default;
       description = ''
         The module injected to add disko to your nixos configuration.
@@ -41,6 +47,7 @@ in
 
     extraModules = mkOption {
       type = listOf types.deferredModule;
+      defaultText = "[ ]";
       default = [ ];
     };
   };

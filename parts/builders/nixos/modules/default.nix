@@ -111,6 +111,7 @@ in
     nixpkgs = {
       nixpkgs = mkOption {
         type = types.raw;
+        defaultText = "burrow's nixpkgs instance";
         default = nixpkgs;
         example = lib.literalExpression "inputs.nixpkgs";
         description = ''
