@@ -7,13 +7,22 @@ top@{
   ...
 }:
 
+let
+  burrow = burrowLib.burrow {
+    inherit (config) burrow;
+    outputs = config.flake;
+    specialArgs = {
+      inherit inputs;
+    };
+  };
+in
 {
   imports = [
     ./options.nix
     ./build.nix
   ];
 
-  _module.args.burrow = rec {
+  _module.args.burrow = {
     lib = burrowLib;
     build =
       {
@@ -21,7 +30,9 @@ top@{
         inputs ? top.inputs,
         burrow ? config.burrow,
       }:
-      burrowLib.build.callBuilders outputs burrow { inherit inputs; };
+      burrowLib.build.callBuilders outputs burrow {
+        inherit inputs;
+      };
   };
 
   burrow.nixpkgs.nixpkgs = lib.mkDefault (
